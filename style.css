@@ -1,0 +1,127 @@
+/* 모든 요소의 박스 계산 방식을 통일합니다. */
+* {
+  box-sizing: border-box;
+}
+
+/* 페이지 전체 기본 스타일 */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2937;
+  background: linear-gradient(180deg, #f6f9ff 0%, #eef3fb 100%);
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+/* 가운데에 배치되는 카드 영역 */
+main {
+  width: 100%;
+  max-width: 560px;
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  padding: 32px;
+}
+
+/* 제목과 본문 */
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+}
+
+p {
+  margin: 8px 0;
+  color: #475569;
+  line-height: 1.5;
+}
+
+hr {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* 입력 라벨 */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* 입력창 */
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+/* 버튼 */
+button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+/* 메시지 영역 (JS가 메시지를 넣는 곳) */
+#messageArea {
+  margin-top: 16px;
+  min-height: 24px;
+}
+
+/* 메시지 공통 스타일 */
+.message {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* 성공 메시지: 초록색 */
+.message.success {
+  background: #ecfdf3;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+/* 경고 메시지: 노란색 */
+.message.warning {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+/* 화면이 좁을 때 여백을 줄입니다. */
+@media (max-width: 640px) {
+  main {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  button {
+    width: 100%;
+  }
+}
