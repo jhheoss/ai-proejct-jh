@@ -1,0 +1,44 @@
+name: AI Workflow Check
+
+# main 브랜치에 push될 때만 이 워크플로우가 실행됩니다.
+on:
+  push:
+    branches:
+      - main
+
+# 하나의 작업(job)만 실행하는 간단한 구조입니다.
+jobs:
+  check-project:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 저장소의 코드를 실행 환경으로 가져옵니다.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 학습용 확인 메시지를 로그에 출력합니다.
+      - name: Print workflow messages
+        run: |
+          echo "코드 수정이 일어났습니다."
+          echo "AI Workflow 자동화가 실행되었습니다."
+          echo "자동 검사 완료"
+
+      # 현재 프로젝트 파일 목록을 보여줍니다.
+      - name: List project files
+        run: |
+          find . -maxdepth 2 -type f | sort
+
+      # 필수 파일이 존재하는지 확인합니다.
+      # 하나라도 없으면 exit 1로 실패 처리됩니다.
+      - name: Check required files
+        run: |
+          required_files=("index.html" "script.js" "style.css" "README.md")
+
+          for file in "${required_files[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "Missing required file: $file"
+              exit 1
+            fi
+          done
+
+          echo "모든 필수 파일이 존재합니다."
